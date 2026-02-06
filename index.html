@@ -1,14 +1,131 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Valentine's Day Question</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        .cat-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yes-btn {
+            background-color: #ff4081;
+            color: white;
+        }
+
+        #no-btn {
+            background-color: #e0e0e0;
+            color: #757575;
+            position: absolute;
+            left: 55%;
+        }
+
+        .message {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .celebration-gif {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .yay-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff4081;
+            margin-top: 10px;
+        }
+    </style>
 </head>
 <body>
-    <h1>Ask a Question This Valentine's Day!</h1>
-    <form>
-        <label for="question">What would you like to ask?</label><br>
-        <input type="text" id="question" name="question"><br>
-        <input type="submit" value="Submit">
-    </form>
+
+    <div class="container" id="main-card">
+        <div class="cat-icon">🐱</div>
+        <h1 id="question">Will you be my Valentine?</h1>
+        <div class="buttons" id="button-group">
+            <button id="yes-btn">Yes</button>
+            <button id="no-btn">No</button>
+        </div>
+
+        <div class="message" id="success-message">
+            <div class="yay-text">YAY! 🎉</div>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHY5amV4ZzRndzhwdHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lTfuxB4M9v5Fm/giphy.gif" alt="Celebration" class="celebration-gif">
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const successMessage = document.getElementById('success-message');
+        const buttonGroup = document.getElementById('button-group');
+        const question = document.getElementById('question');
+        const catIcon = document.querySelector('.cat-icon');
+
+        function moveNoButton() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('click', moveNoButton);
+
+        yesBtn.addEventListener('click', () => {
+            buttonGroup.style.display = 'none';
+            successMessage.style.display = 'block';
+            document.body.style.backgroundColor = '#f8bbd0';
+        });
+    </script>
 </body>
 </html>
